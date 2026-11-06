@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "quit_nicpouches",
-    "slug": "quit_nicpouches",
+    "name": "quit_nicPouches",
+    "slug": "quit_nicPouches",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "quitnicpouches",
+    "scheme": "quit_nicPouches",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"
