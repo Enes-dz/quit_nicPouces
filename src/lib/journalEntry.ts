@@ -120,6 +120,13 @@ export function getEntryDetails(entry: JournalEntry) {
   }`;
 }
 
+/** Short status label shown over the photo, e.g. "Good" or "Passed". */
+export function getEntryBadge(entry: JournalEntry) {
+  return entry.kind === "check-in"
+    ? moodLabels[entry.checkIn.mood]
+    : outcomeLabels[entry.craving.outcome];
+}
+
 export function getEntryPhotoUrl(
   entry: JournalEntry,
   width = 600,

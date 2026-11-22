@@ -1,5 +1,8 @@
 import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { FontSize, Spacing } from "@/constants/theme";
+import { useTheme } from "@/hooks/use-theme";
 import {
   copingToolLabels,
   formatDateTime,
@@ -25,6 +28,8 @@ type DetailRow = {
 export default function JournalEntryDetails({
   entry,
 }: JournalEntryDetailsProps) {
+  const theme = useTheme();
+  const insets = useSafeAreaInsets();
   const rows: DetailRow[] = [];
 
   if (entry.kind === "check-in") {
@@ -106,34 +111,52 @@ export default function JournalEntryDetails({
 
   return (
     <ScrollView
-      contentContainerStyle={styles.content}
+      contentContainerStyle={[
+        styles.scrollContent,
+        { paddingBottom: insets.bottom + Spacing.xl },
+      ]}
       contentInsetAdjustmentBehavior="automatic"
       showsVerticalScrollIndicator={false}
+      style={{ backgroundColor: theme.background }}
     >
-      <Image
-        accessible={false}
-        source={{ uri: getEntryPhotoUrl(entry, 1200, 800) }}
-        style={styles.photo}
-        resizeMode="cover"
-      />
+      <View style={styles.container}>
+        <Image
+          accessible={false}
+          source={{ uri: getEntryPhotoUrl(entry, 1200, 800) }}
+          style={[styles.photo, { backgroundColor: theme.primarySoft }]}
+          resizeMode="cover"
+        />
 
-      <View style={styles.body}>
-        <Text style={styles.eyebrow}>
-          {entry.kind === "check-in" ? "CHECK-IN" : "CRAVING SOS"}
-        </Text>
-        <Text style={styles.title}>{getEntryTitle(entry)}</Text>
-        <Text style={styles.loggedAt}>{loggedAt}</Text>
+        <View style={styles.body}>
+          <Text style={[styles.eyebrow, { color: theme.primary }]}>
+            {entry.kind === "check-in" ? "CHECK-IN" : "CRAVING SOS"}
+          </Text>
+          <Text style={[styles.title, { color: theme.text }]}>
+            {getEntryTitle(entry)}
+          </Text>
+          <Text style={[styles.loggedAt, { color: theme.muted }]}>
+            {loggedAt}
+          </Text>
 
-        <View style={styles.rows}>
-          {rows.map((row, index) => (
-            <View
-              key={row.label}
-              style={[styles.row, index === rows.length - 1 && styles.lastRow]}
-            >
-              <Text style={styles.label}>{row.label}</Text>
-              <Text style={styles.value}>{row.value}</Text>
-            </View>
-          ))}
+          <View style={[styles.rows, { borderTopColor: theme.border }]}>
+            {rows.map((row, index) => (
+              <View
+                key={row.label}
+                style={[
+                  styles.row,
+                  { borderBottomColor: theme.border },
+                  index === rows.length - 1 && styles.lastRow,
+                ]}
+              >
+                <Text style={[styles.label, { color: theme.muted }]}>
+                  {row.label}
+                </Text>
+                <Text style={[styles.value, { color: theme.text }]}>
+                  {row.value}
+                </Text>
+              </View>
+            ))}
+          </View>
         </View>
       </View>
     </ScrollView>
@@ -141,58 +164,63 @@ export default function JournalEntryDetails({
 }
 
 const styles = StyleSheet.create({
-  content: {
-    paddingBottom: 40,
+  scrollContent: {
+    alignItems: "center",
+  },
+  container: {
+    alignSelf: "center",
+    maxWidth: 600,
+    width: "100%",
   },
   photo: {
-    backgroundColor: "#DDF1E8",
-    height: 260,
+    aspectRatio: 16 / 9,
     width: "100%",
   },
   body: {
-    padding: 20,
+    padding: Spacing.lg,
   },
   eyebrow: {
-    color: "#0E7A68",
-    fontSize: 12,
+    fontSize: FontSize.small,
     fontWeight: "700",
     letterSpacing: 1.2,
-    marginBottom: 6,
+    marginBottom: Spacing.xs,
   },
   title: {
-    color: "#1E2A27",
-    fontSize: 26,
+    fontSize: FontSize.hero,
     fontWeight: "700",
+    lineHeight: FontSize.hero + 6,
   },
   loggedAt: {
-    color: "#6B7572",
-    fontSize: 14,
-    marginTop: 6,
+    fontSize: FontSize.small,
+    marginTop: Spacing.xs,
   },
   rows: {
-    borderColor: "#E5DFD2",
     borderTopWidth: 1,
-    marginTop: 24,
+    marginTop: Spacing.lg,
   },
   row: {
-    borderBottomColor: "#E5DFD2",
     borderBottomWidth: 1,
-    gap: 5,
-    paddingVertical: 14,
+    flexDirection: "row",
+    gap: Spacing.md,
+    justifyContent: "space-between",
+    paddingVertical: Spacing.md,
   },
   lastRow: {
     borderBottomWidth: 0,
   },
   label: {
-    color: "#6B7572",
-    fontSize: 12,
+    flexShrink: 0,
+    fontSize: FontSize.small,
     fontWeight: "700",
     letterSpacing: 0.6,
+    paddingTop: 2,
     textTransform: "uppercase",
   },
   value: {
-    color: "#1E2A27",
-    fontSize: 15,
+    flex: 1,
+    flexShrink: 1,
+    fontSize: FontSize.body,
     lineHeight: 22,
+    textAlign: "right",
   },
 });

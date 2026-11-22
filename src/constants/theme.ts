@@ -1,9 +1,4 @@
-/**
- * Quit NicPouches visual theme.
- *
- * The app should feel calm and warm, like a paper notebook rather than a
- * clinical dashboard. Colours are named by the role they play in the UI.
- */
+
 
 export const Colors = {
   light: {
