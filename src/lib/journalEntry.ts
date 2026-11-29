@@ -127,6 +127,13 @@ export function getEntryBadge(entry: JournalEntry) {
     : outcomeLabels[entry.craving.outcome];
 }
 
+/** Craving intensity, normalised across both entry kinds for sorting. */
+export function getEntryIntensity(entry: JournalEntry) {
+  return entry.kind === "check-in"
+    ? entry.checkIn.cravingLevel
+    : entry.craving.intensity;
+}
+
 export function getEntryPhotoUrl(
   entry: JournalEntry,
   width = 600,

@@ -14,11 +14,15 @@ import type { JournalEntry } from "@/types";
 
 type JournalEntryCardProps = {
   entry: JournalEntry;
+  onPress?: () => void;
+  onLongPress?: () => void;
   style?: StyleProp<ViewStyle>;
 };
 
 export default function JournalEntryCard({
   entry,
+  onPress,
+  onLongPress,
   style,
 }: JournalEntryCardProps) {
   const theme = useTheme();
@@ -26,14 +30,22 @@ export default function JournalEntryCard({
   const title = getEntryTitle(entry);
   const details = getEntryDetails(entry);
   const badge = getEntryBadge(entry);
+  const accessibilityHint = [
+    onPress ? "Opens the entry." : "Logs this item.",
+    onLongPress ? "Long press to delete." : null,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <Pressable
-      accessibilityHint="Logs this item to the console"
+      accessibilityHint={accessibilityHint}
       accessibilityLabel={`${title}. ${details}`}
       accessibilityRole="button"
-      android_ripple={{ color: theme.primarySoft }}
-      onPress={() => console.log("Open", itemId)}
+      android_ripple={{ color: theme.border }}
+      delayLongPress={450}
+      onLongPress={onLongPress}
+      onPress={onPress ?? (() => console.log("Open", itemId))}
       style={({ pressed }) => [
         styles.card,
         { backgroundColor: theme.card, borderColor: theme.border },

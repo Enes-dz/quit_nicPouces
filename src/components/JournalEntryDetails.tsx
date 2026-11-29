@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -18,6 +19,7 @@ import type { JournalEntry } from "@/types";
 
 type JournalEntryDetailsProps = {
   entry: JournalEntry;
+  footer?: ReactNode;
 };
 
 type DetailRow = {
@@ -27,6 +29,7 @@ type DetailRow = {
 
 export default function JournalEntryDetails({
   entry,
+  footer,
 }: JournalEntryDetailsProps) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
@@ -157,6 +160,8 @@ export default function JournalEntryDetails({
               </View>
             ))}
           </View>
+
+          {footer ? <View style={styles.footer}>{footer}</View> : null}
         </View>
       </View>
     </ScrollView>
@@ -222,5 +227,8 @@ const styles = StyleSheet.create({
     fontSize: FontSize.body,
     lineHeight: 22,
     textAlign: "right",
+  },
+  footer: {
+    marginTop: Spacing.lg,
   },
 });
