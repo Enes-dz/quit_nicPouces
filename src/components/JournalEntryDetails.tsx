@@ -52,11 +52,15 @@ export default function JournalEntryDetails({
 
     if (checkIn.copingTools.length > 0) {
       rows.push({
-        label: "What helped",
+        label: "Coping tools",
         value: checkIn.copingTools
           .map((tool) => copingToolLabels[tool])
           .join(", "),
       });
+    }
+
+    if (checkIn.helpedNote?.trim()) {
+      rows.push({ label: "What helped", value: checkIn.helpedNote });
     }
 
     if (checkIn.note.trim()) {

@@ -30,6 +30,10 @@ export default function RootLayout() {
           name="new-entry"
           options={{ presentation: "modal", title: "New entry" }}
         />
+        <Stack.Screen
+          name="edit-entry/[id]"
+          options={{ presentation: "modal", title: "Edit entry" }}
+        />
         <Stack.Screen name="about" options={{ title: "About" }} />
         <Stack.Screen name="+not-found" options={{ title: "Not found" }} />
       </Stack>

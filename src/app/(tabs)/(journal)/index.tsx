@@ -1,5 +1,5 @@
-import { useRouter } from "expo-router";
-import { useEffect, useState } from "react";
+import { useFocusEffect, useRouter } from "expo-router";
+import { useCallback, useState } from "react";
 import {
   Alert,
   FlatList,
@@ -53,31 +53,33 @@ export default function JournalScreen() {
   const [filter, setFilter] = useState<Filter>("all");
   const [sort, setSort] = useState<Sort>("newest");
 
-  useEffect(() => {
-    let ignore = false;
+  useFocusEffect(
+    useCallback(() => {
+      let ignore = false;
 
-    async function load() {
-      setStatus("loading");
+      async function load() {
+        setStatus("loading");
 
-      try {
-        const data = await fetchJournalEntries();
-        if (!ignore) {
-          setEntries(data);
-          setStatus("ready");
-        }
-      } catch {
-        if (!ignore) {
-          setStatus("error");
+        try {
+          const data = await fetchJournalEntries();
+          if (!ignore) {
+            setEntries(data);
+            setStatus("ready");
+          }
+        } catch {
+          if (!ignore) {
+            setStatus("error");
+          }
         }
       }
-    }
 
-    load();
+      load();
 
-    return () => {
-      ignore = true;
-    };
-  }, [attempt]);
+      return () => {
+        ignore = true;
+      };
+    }, [attempt]),
+  );
 
   const retry = () => {
     setStatus("loading");

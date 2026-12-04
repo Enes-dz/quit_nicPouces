@@ -1,4 +1,11 @@
-import { Stack, useLocalSearchParams, useRouter } from "expo-router";
+import {
+  Link,
+  Stack,
+  useFocusEffect,
+  useLocalSearchParams,
+  useRouter,
+} from "expo-router";
+import { useCallback, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import EmptyState from "@/components/EmptyState";
@@ -61,9 +68,16 @@ function MissingEntry({ id }: { id?: string }) {
 
 export default function JournalEntryDetailsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const entry: JournalEntry | undefined = id
-    ? getJournalEntry(id)
-    : undefined;
+  const theme = useTheme();
+  const [entry, setEntry] = useState<JournalEntry | undefined>(() =>
+    id ? getJournalEntry(id) : undefined,
+  );
+
+  useFocusEffect(
+    useCallback(() => {
+      setEntry(id ? getJournalEntry(id) : undefined);
+    }, [id]),
+  );
 
   if (!entry) {
     return <MissingEntry id={id} />;
@@ -71,7 +85,25 @@ export default function JournalEntryDetailsScreen() {
 
   return (
     <>
-      <Stack.Screen options={{ title: getEntryTitle(entry) }} />
+      <Stack.Screen
+        options={{
+          title: getEntryTitle(entry),
+          headerRight:
+            entry.kind === "check-in"
+              ? () => (
+                  <Link
+                    href={{
+                      pathname: "/edit-entry/[id]",
+                      params: { id: entry.id },
+                    }}
+                    style={[styles.headerLink, { color: theme.primary }]}
+                  >
+                    Edit
+                  </Link>
+                )
+              : undefined,
+        }}
+      />
       <JournalEntryDetails entry={entry} footer={<BackToListButton />} />
     </>
   );
@@ -91,6 +123,10 @@ const styles = StyleSheet.create({
   buttonText: {
     fontSize: FontSize.body,
     fontWeight: "700",
+  },
+  headerLink: {
+    fontSize: FontSize.body,
+    fontWeight: "600",
   },
   pressed: {
     opacity: 0.7,
