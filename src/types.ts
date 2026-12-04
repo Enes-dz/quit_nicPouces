@@ -61,6 +61,7 @@ export type CheckIn = {
   cravingLevel: number; // 1–10
   triggers: CravingTrigger[];
   copingTools: CopingTool[];
+  helpedNote?: string;
   note: string;
   syncStatus: SyncStatus;
 };
